@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Think Different Learner</title>
+    <!-- Using generic system fonts locally, but pre-connecting for Roboto/Google Sans fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-apple">
+
+    <div class="app-layout">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-header">
+                <div class="brand">
+                    <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span class="brand-name"><span style="font-weight: 800;">TD</span> <span style="font-weight: 300;">Learner</span></span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-link active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span class="nav-text">Lernen</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <span class="nav-text">Statistik</span>
+                </a>
+                <!-- LRS Space (Hidden by default) -->
+                <a href="#" id="nav-lrs" class="nav-link" style="display: none;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span class="nav-text">LRS-Space</span>
+                </a>
+
+                <div class="nav-spacer" style="flex: 1;"></div>
+
+                <!-- Settings Button -->
+                <a href="#" class="nav-link" onclick="openOverlay('settings-overlay'); return false;">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span class="nav-text">Einstellungen</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                        <h1>Dashboard</h1>
+                        <span class="streak-badge"><span class="streak-icon">🔥</span> 3 Tage Streak</span>
+                    </div>
+                    <p class="subtitle mt-sm">Willkommen zurück, <span id="display-username">Gast</span></p>
+                </div>
+                
+                <!-- Pomodoro Widget -->
+                <div class="pomodoro-widget mobile-only-hidden" onclick="triggerHaptic()">
+                    <span class="pomodoro-time">25:00</span>
+                    <button class="pomodoro-play" aria-label="Start Pomodoro">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Quick Resume Bar -->
+            <button class="quick-resume-bar" onclick="alert('Sitzung wird geladen...')">
+                <div class="resume-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+                <div class="resume-content">
+                    <span class="resume-label">Letzte Sitzung fortsetzen</span>
+                    <span class="resume-title">Mathematik (Grundlagen)</span>
+                </div>
+            </button>
+            
+            <div class="dashboard-grid">
+                <!-- Left: Exam Planner -->
+                <div class="content-card planner-card">
+                    <div class="card-header">
+                        <h2>Exam Planner</h2>
+                        <span class="badge">Neu</span>
+                    </div>
+                    <form class="planner-form" onsubmit="event.preventDefault(); alert('Lernstrategie wird generiert...');">
+                        <div class="form-group">
+                            <label for="exam-date">Prüfungsdatum</label>
+                            <input type="date" id="exam-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exam-subject">Fachbereich</label>
+                            <select id="exam-subject" required>
+                                <option value="" disabled selected>Fach auswählen...</option>
+                                <option value="math">Mathematik</option>
+                                <option value="cs">Informatik</option>
+                                <option value="design">Design UI/UX</option>
+                                <option value="econ">Wirtschaft</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exam-topics">Kernthemen</label>
+                            <textarea id="exam-topics" rows="3" placeholder="Was genau wird geprüft?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary mt-md">Lernstrategie generieren</button>
+                    </form>
+                </div>
+
+                <!-- Right: Timeline -->
+                <div class="content-card timeline-card">
+                    <div class="card-header">
+                        <h2>Lern-Roadmap</h2>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-node status-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                            <div class="timeline-content">
+                                <h3>Grundlagen wiederholen</h3>
+                                <p>Skript Kapitel 1-3 durchlesen.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item active">
+                            <div class="timeline-node status-red"></div>
+                            <div class="timeline-content">
+                                <h3 style="color: var(--color-pwd-weak);">Übungsblätter lösen</h3>
+                                <p>Fokus auf angewandte Algorithmen. (Dringend)</p>
+                                <button class="btn-sm btn-secondary mt-sm">Als erledigt markieren</button>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-node status-yellow"></div>
+                            <div class="timeline-content">
+                                <h3>Probeklausur</h3>
+                                <p>Realistische Bedingungen simulieren. (Bald)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Overlay (Fullscreen) -->
+    <div id="auth-overlay" class="overlay-container fullscreen">
+        <div class="overlay-dialog auth-dialog">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Registrieren</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-user">Benutzername oder E-Mail</label>
+                    <input type="text" id="login-user" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Passwort</label>
+                    <input type="password" id="login-pass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary mt-md">Anmelden</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-email">E-Mail</label>
+                    <input type="email" id="reg-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-user">Benutzername</label>
+                    <input type="text" id="reg-user" required placeholder="Wähle einen Namen">
+                </div>
+                
+                <div class="form-group pwd-group">
+                    <label for="reg-pass">Passwort</label>
+                    <!-- Repaired PWD Meter Structure -->
+                    <div class="pwd-wrapper">
+                        <input type="password" id="reg-pass" class="pwd-input-field" required placeholder="Mindestens 8 Zeichen">
+                        <div class="pwd-meter-container">
+                            <div class="pwd-meter">
+                                <div id="pwd-fill" class="pwd-fill"></div>
+                            </div>
+                            <div class="pwd-icon-wrapper">
+                                <svg id="pwd-icon" class="pwd-icon unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path class="shackle" d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary mt-md">Konto erstellen</button>
+            </form>
+
+            <!-- Loading Spinner State -->
+            <div id="auth-loading" class="auth-loading">
+                <div class="spinner"></div>
+                <p>Sichere Verbindung wird hergestellt...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div id="settings-overlay" class="overlay-container">
+        <div class="overlay-dialog">
+            <div class="overlay-header">
+                <h2>Einstellungen</h2>
+                <button class="btn-close" onclick="closeAllOverlays()" aria-label="Schließen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="overlay-content">
+                
+                <div class="settings-section">
+                    <h3>Design & Erscheinungsbild</h3>
+                    
+                    <!-- Theme Toggle (Light/Dark) -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Dunkler Modus</label>
+                            <span class="setting-desc">Schont die Augen bei wenig Licht</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-dark-mode" onchange="toggleDarkMode(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- OS Language Toggle (Apple/Material) -->
+                    <div class="setting-item mobile-only">
+                        <div class="setting-info">
+                            <label>Design Sprache</label>
+                            <span class="setting-desc">Liquid Glass (Apple) vs. Material (Android)</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-os-design" onchange="toggleOsDesign(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Material You Accent Color Picker -->
+                    <div class="setting-item color-picker-item">
+                        <div class="setting-info">
+                            <label>Akzentfarbe</label>
+                            <span class="setting-desc">Personalisiere das UI (Material You)</span>
+                        </div>
+                        <div class="color-palette">
+                            <button class="color-btn" style="background-color: #3b82f6;" onclick="setAccentColor('#3b82f6')"></button>
+                            <button class="color-btn" style="background-color: #10b981;" onclick="setAccentColor('#10b981')"></button>
+                            <button class="color-btn" style="background-color: #8b5cf6;" onclick="setAccentColor('#8b5cf6')"></button>
+                            <button class="color-btn" style="background-color: #f97316;" onclick="setAccentColor('#f97316')"></button>
+                            <button class="color-btn" style="background-color: #ef4444;" onclick="setAccentColor('#ef4444')"></button>
+                        </div>
+                    </div>
+
+                    <!-- Zoom Slider -->
+                    <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 12px; border-bottom: none; padding-bottom: 0;">
+                        <div class="setting-info" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <label>Zoom-Faktor</label>
+                                <span class="setting-desc">Schriftgrößen global anpassen</span>
+                            </div>
+                            <span id="zoom-value-display" style="font-weight: 600; color: var(--color-accent); font-size: 0.9rem;">1.0x</span>
+                        </div>
+                        <input type="range" id="zoom-slider" min="1.0" max="1.5" step="0.1" value="1.0" oninput="updateZoom(this.value)" style="width: 100%; accent-color: var(--color-accent); cursor: pointer;">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Erweiterte Funktionen</h3>
+                    <!-- LRS Mode Toggle -->
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>LRS-Space aktivieren</label>
+                            <span class="setting-desc">Experimentieller Learning Record Store</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-lrs-mode" onchange="toggleLrsMode(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Sicherheit</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Passwort ändern</label>
+                            <span class="setting-desc">Aktualisiere dein Zugangs-Passwort</span>
+                        </div>
+                        <button class="btn-secondary" onclick="alert('Platzhalter: Passwort ändern Modal öffnen')">Ändern</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label style="color: #ef4444;">Abmelden</label>
+                            <span class="setting-desc">Sitzung auf diesem Gerät beenden</span>
+                        </div>
+                        <button class="btn-secondary danger" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
